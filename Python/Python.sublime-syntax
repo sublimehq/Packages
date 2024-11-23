@@ -2732,13 +2732,11 @@ contexts:
 
   triple-double-quoted-sql-raw-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: triple-double-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: triple-double-quoted-string-pop
-        - include: triple-double-quoted-sql-raw-u-string-content
+      embed: scope:source.sql.embedded.python.triple-double-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?=""")
 
   triple-double-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -2898,13 +2896,11 @@ contexts:
 
   triple-double-quoted-sql-u-strings-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: triple-double-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: triple-double-quoted-string-pop
-        - include: triple-double-quoted-u-string-content
+      embed: scope:source.sql.embedded.python.triple-double-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?=""")
 
   triple-double-quoted-u-string-content:
     - include: string-prototype
@@ -3125,13 +3121,11 @@ contexts:
 
   double-quoted-sql-raw-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: double-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: double-quoted-string-pop
-        - include: double-quoted-sql-raw-u-string-content
+      embed: scope:source.sql.embedded.python.double-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?={{no_escape_behind}}["\n])
 
   double-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -3290,13 +3284,11 @@ contexts:
 
   double-quoted-sql-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: double-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: double-quoted-string-pop
-        - include: double-quoted-u-string-content
+      embed: scope:source.sql.embedded.python.double-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?={{no_escape_behind}}["\n])
 
   double-quoted-u-string-content:
     - include: string-prototype
@@ -3505,13 +3497,11 @@ contexts:
 
   triple-single-quoted-sql-raw-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: triple-single-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: triple-single-quoted-string-pop
-        - include: triple-single-quoted-sql-raw-u-string-content
+      embed: scope:source.sql.embedded.python.triple-single-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?=''')
 
   triple-single-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -3671,13 +3661,11 @@ contexts:
 
   triple-single-quoted-sql-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: triple-single-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: triple-single-quoted-string-pop
-        - include: triple-single-quoted-u-string-content
+      embed: scope:source.sql.embedded.python.triple-single-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?=''')
 
   triple-single-quoted-u-string-content:
     - include: string-prototype
@@ -3857,13 +3845,11 @@ contexts:
 
   single-quoted-sql-raw-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: single-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: single-quoted-string-pop
-        - include: single-quoted-sql-raw-u-string-content
+      embed: scope:source.sql.embedded.python.single-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?={{no_escape_behind}}['\n])
 
   single-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -4063,13 +4049,11 @@ contexts:
 
   single-quoted-sql-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python
     - include: single-quoted-string-end
     - match: ''
-      push: scope:source.sql
-      with_prototype:
-        - include: single-quoted-string-pop
-        - include: single-quoted-u-string-content
+      embed: scope:source.sql.embedded.python.single-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: (?={{no_escape_behind}}['\n])
 
   single-quoted-u-string-content:
     - include: string-prototype
@@ -4330,6 +4314,8 @@ variables:
 
   digits: (?:\d+(?:_\d+)*)
   exponent: (?:[eE][-+]?{{digits}})
+
+  no_escape_behind: (?<![^\\]\\)(?<![\\]{3})
 
   strftime_spec: (?:%(?:[aAwdbBGmyYHIpMSfzZjuUVWcxX%]|-[dmHIMSj]))
 
