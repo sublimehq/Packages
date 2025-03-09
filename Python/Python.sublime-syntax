@@ -2589,7 +2589,7 @@ contexts:
   triple-double-quoted-string-end:
     - match: '"""'
       scope: meta.string.python string.quoted.double.block.python punctuation.definition.string.end.python
-      set: after-expression
+      pop: 1
     - include: merge-conflict-markers
 
   triple-double-quoted-string-pop:
@@ -2602,7 +2602,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-plain-raw-b-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-plain-raw-b-string-body
 
   triple-double-quoted-plain-raw-b-string-body:
     - meta_include_prototype: false
@@ -2620,7 +2622,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-raw-b-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-raw-b-string-body
 
   triple-double-quoted-raw-b-string-body:
     - meta_include_prototype: false
@@ -2641,7 +2645,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-plain-raw-f-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-plain-raw-f-string-body
 
   triple-double-quoted-plain-raw-f-string-body:
     - meta_include_prototype: false
@@ -2660,7 +2666,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-raw-f-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-raw-f-string-body
 
   triple-double-quoted-raw-f-string-body:
     - meta_include_prototype: false
@@ -2682,7 +2690,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-plain-raw-u-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-plain-raw-u-string-body
 
   triple-double-quoted-plain-raw-u-string-body:
     - meta_include_prototype: false
@@ -2702,7 +2712,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-raw-u-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-raw-u-string-body
 
   triple-double-quoted-raw-u-string-body:
     - meta_include_prototype: false
@@ -2712,7 +2724,12 @@ contexts:
 
   triple-double-quoted-raw-u-string-syntax:
     - match: (?={{sql_indicator}})
-      set: triple-double-quoted-sql-raw-u-string-body
+      embed: scope:source.sql.embedded.python.triple-double-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: '"""'
+      escape_captures:
+        0: punctuation.definition.string.end.python
+      pop: 1
     - match: (?=\S)
       set: triple-double-quoted-regexp-raw-u-string-body
 
@@ -2729,14 +2746,6 @@ contexts:
   triple-double-quoted-regexp-raw-u-string-content:
     - include: string-prototype
     - include: string-placeholders
-
-  triple-double-quoted-sql-raw-u-string-body:
-    - meta_include_prototype: false
-    - include: triple-double-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.triple-double-quoted-raw-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?=""")
 
   triple-double-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -2791,7 +2800,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-b-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-b-string-body
 
   triple-double-quoted-b-string-body:
     - meta_include_prototype: false
@@ -2811,7 +2822,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-f-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-f-string-body
 
   triple-double-quoted-f-string-body:
     - meta_include_prototype: false
@@ -2873,7 +2886,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.block.python punctuation.definition.string.begin.python
-      set: triple-double-quoted-u-string-body
+      set:
+        - after-expression
+        - triple-double-quoted-u-string-body
 
   triple-double-quoted-u-string-body:
     - meta_include_prototype: false
@@ -2884,7 +2899,12 @@ contexts:
 
   triple-double-quoted-u-string-syntax:
     - match: (?={{sql_indicator}})
-      set: triple-double-quoted-sql-u-strings-body
+      embed: scope:source.sql.embedded.python.triple-double-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: '"""'
+      escape_captures:
+        0: punctuation.definition.string.end.python
+      pop: 1
     - match: (?=\S)
       set: double-quoted-plain-u-block-string-body
 
@@ -2893,14 +2913,6 @@ contexts:
     - meta_content_scope: meta.string.python string.quoted.double.block.python
     - include: triple-double-quoted-string-end
     - include: triple-double-quoted-u-string-content
-
-  triple-double-quoted-sql-u-strings-body:
-    - meta_include_prototype: false
-    - include: triple-double-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.triple-double-quoted-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?=""")
 
   triple-double-quoted-u-string-content:
     - include: string-prototype
@@ -2972,10 +2984,10 @@ contexts:
   double-quoted-string-end:
     - match: '"'
       scope: meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-      set: after-expression
+      pop: 1
     - match: \n
       scope: meta.string.python string.quoted.double.python invalid.illegal.unclosed-string.python
-      set: after-expression
+      pop: 1
     - include: string-continuations
     - include: merge-conflict-markers
 
@@ -2990,7 +3002,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-plain-raw-b-string-body
+      set:
+        - after-expression
+        - double-quoted-plain-raw-b-string-body
 
   double-quoted-plain-raw-b-string-body:
     - meta_include_prototype: false
@@ -3008,7 +3022,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-raw-b-string-body
+      set:
+        - after-expression
+        - double-quoted-raw-b-string-body
 
   double-quoted-raw-b-string-body:
     - meta_include_prototype: false
@@ -3029,7 +3045,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-plain-raw-f-string-body
+      set:
+        - after-expression
+        - double-quoted-plain-raw-f-string-body
 
   double-quoted-plain-raw-f-string-body:
     - meta_content_scope: meta.string.python string.quoted.double.python
@@ -3048,7 +3066,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-raw-f-string-body
+      set:
+        - after-expression
+        - double-quoted-raw-f-string-body
 
   double-quoted-raw-f-string-body:
     - meta_include_prototype: false
@@ -3070,7 +3090,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-plain-raw-u-string-body
+      set:
+        - after-expression
+        - double-quoted-plain-raw-u-string-body
 
   double-quoted-plain-raw-u-string-body:
     - meta_include_prototype: false
@@ -3089,18 +3111,26 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-raw-u-string-body
+      set:
+        - after-expression
+        - double-quoted-raw-u-string-body
 
   double-quoted-raw-u-string-body:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.python string.quoted.double.block.python
+    - meta_content_scope: meta.string.python string.quoted.double.python
     - include: double-quoted-string-end
     - include: double-quoted-raw-u-string-syntax
 
   double-quoted-raw-u-string-syntax:
     # Single-line raw string, unicode or not, starting with a SQL keyword
     - match: (?={{sql_indicator}})
-      set: double-quoted-sql-raw-u-string-body
+      embed: scope:source.sql.embedded.python.double-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: '{{no_escape_behind}}(?:(")|(\n))'
+      escape_captures:
+        1: punctuation.definition.string.end.python
+        2: invalid.illegal.unclosed-string.python
+      pop: 1
     # Single-line raw string, unicode or not, treated as regex
     - match: (?=\S)
       set: double-quoted-regexp-raw-u-string-body
@@ -3118,14 +3148,6 @@ contexts:
   double-quoted-regexp-raw-u-string-content:
     - include: string-prototype
     - include: string-placeholders
-
-  double-quoted-sql-raw-u-string-body:
-    - meta_include_prototype: false
-    - include: double-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.double-quoted-raw-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?={{no_escape_behind}}["\n])
 
   double-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -3180,7 +3202,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-b-string-body
+      set:
+        - after-expression
+        - double-quoted-b-string-body
 
   double-quoted-b-string-body:
     - meta_include_prototype: false
@@ -3199,7 +3223,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-f-string-body
+      set:
+        - after-expression
+        - double-quoted-f-string-body
 
   double-quoted-f-string-body:
     - meta_include_prototype: false
@@ -3260,7 +3286,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-      set: double-quoted-u-string-body
+      set:
+        - after-expression
+        - double-quoted-u-string-body
 
   double-quoted-u-string-body:
     - meta_include_prototype: false
@@ -3271,7 +3299,13 @@ contexts:
   double-quoted-u-string-syntax:
     # Single-line string, unicode or not, starting with a SQL keyword
     - match: (?={{sql_indicator}})
-      set: double-quoted-sql-u-string-body
+      embed: scope:source.sql.embedded.python.double-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: '{{no_escape_behind}}(?:(")|(\n))'
+      escape_captures:
+        1: punctuation.definition.string.end.python
+        2: invalid.illegal.unclosed-string.python
+      pop: 1
     # Single-line string, unicode or not
     - match: (?=\S)
       set: double-quoted-plain-u-string-body
@@ -3281,14 +3315,6 @@ contexts:
     - meta_content_scope: meta.string.python string.quoted.double.python
     - include: double-quoted-string-end
     - include: double-quoted-u-string-content
-
-  double-quoted-sql-u-string-body:
-    - meta_include_prototype: false
-    - include: double-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.double-quoted-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?={{no_escape_behind}}["\n])
 
   double-quoted-u-string-content:
     - include: string-prototype
@@ -3354,7 +3380,7 @@ contexts:
   triple-single-quoted-string-end:
     - match: "'''"
       scope: meta.string.python string.quoted.single.block.python punctuation.definition.string.end.python
-      set: after-expression
+      pop: 1
     - include: merge-conflict-markers
 
   triple-single-quoted-string-pop:
@@ -3367,7 +3393,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-plain-raw-b-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-plain-raw-b-string-body
 
   triple-single-quoted-plain-raw-b-string-body:
     - meta_include_prototype: false
@@ -3385,7 +3413,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-raw-b-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-raw-b-string-body
 
   triple-single-quoted-raw-b-string-body:
     - meta_include_prototype: false
@@ -3406,7 +3436,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-plain-raw-f-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-plain-raw-f-string-body
 
   triple-single-quoted-plain-raw-f-string-body:
     - meta_include_prototype: false
@@ -3425,7 +3457,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-raw-f-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-raw-f-string-body
 
   triple-single-quoted-raw-f-string-body:
     - meta_include_prototype: false
@@ -3447,7 +3481,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-plain-raw-u-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-plain-raw-u-string-body
 
   triple-single-quoted-plain-raw-u-string-body:
     - meta_include_prototype: false
@@ -3467,7 +3503,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-raw-u-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-raw-u-string-body
 
   triple-single-quoted-raw-u-string-body:
     - meta_include_prototype: false
@@ -3477,7 +3515,12 @@ contexts:
 
   triple-single-quoted-raw-u-string-syntax:
     - match: (?={{sql_indicator}})
-      set: triple-single-quoted-sql-raw-u-string-body
+      embed: scope:source.sql.embedded.python.triple-single-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: "'''"
+      escape_captures:
+        0: punctuation.definition.string.end.python
+      pop: 1
     - match: (?=\S)
       set: triple-single-quoted-regexp-raw-u-string-body
 
@@ -3494,14 +3537,6 @@ contexts:
   triple-single-quoted-regexp-raw-u-string-content:
     - include: string-prototype
     - include: string-placeholders
-
-  triple-single-quoted-sql-raw-u-string-body:
-    - meta_include_prototype: false
-    - include: triple-single-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.triple-single-quoted-raw-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?=''')
 
   triple-single-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -3556,7 +3591,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-b-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-b-string-body
 
   triple-single-quoted-b-string-body:
     - meta_include_prototype: false
@@ -3576,7 +3613,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-f-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-f-string-body
 
   triple-single-quoted-f-string-body:
     - meta_include_prototype: false
@@ -3638,7 +3677,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.block.python punctuation.definition.string.begin.python
-      set: triple-single-quoted-u-string-body
+      set:
+        - after-expression
+        - triple-single-quoted-u-string-body
 
   triple-single-quoted-u-string-body:
     - meta_include_prototype: false
@@ -3649,7 +3690,12 @@ contexts:
 
   triple-single-quoted-u-string-syntax:
     - match: (?={{sql_indicator}})
-      set: triple-single-quoted-sql-u-string-body
+      embed: scope:source.sql.embedded.python.triple-single-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: "'''"
+      escape_captures:
+        0: punctuation.definition.string.end.python
+      pop: 1
     - match: (?=\S)
       set: single-quoted-plain-u-block-string-body
 
@@ -3658,14 +3704,6 @@ contexts:
     - meta_content_scope: meta.string.python string.quoted.single.block.python
     - include: triple-single-quoted-string-end
     - include: triple-single-quoted-u-string-content
-
-  triple-single-quoted-sql-u-string-body:
-    - meta_include_prototype: false
-    - include: triple-single-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.triple-single-quoted-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?=''')
 
   triple-single-quoted-u-string-content:
     - include: string-prototype
@@ -3737,10 +3775,10 @@ contexts:
   single-quoted-string-end:
     - match: "'"
       scope: meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-      set: after-expression
+      pop: 1
     - match: \n
       scope: meta.string.python string.quoted.single.python invalid.illegal.unclosed-string.python
-      set: after-expression
+      pop: 1
     - include: string-continuations
     - include: merge-conflict-markers
 
@@ -3755,7 +3793,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-plain-raw-b-string-body
+      set:
+        - after-expression
+        - single-quoted-plain-raw-b-string-body
 
   single-quoted-plain-raw-b-string-body:
     - meta_include_prototype: false
@@ -3773,7 +3813,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-raw-b-string-body
+      set:
+        - after-expression
+        - single-quoted-raw-b-string-body
 
   single-quoted-raw-b-string-body:
     - meta_include_prototype: false
@@ -3794,7 +3836,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-plain-raw-u-string-body
+      set:
+        - after-expression
+        - single-quoted-plain-raw-u-string-body
 
   single-quoted-plain-raw-u-string-body:
     - meta_include_prototype: false
@@ -3813,7 +3857,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-raw-u-string-body
+      set:
+        - after-expression
+        - single-quoted-raw-u-string-body
 
   single-quoted-raw-u-string-body:
     - meta_include_prototype: false
@@ -3824,7 +3870,13 @@ contexts:
   single-quoted-raw-u-string-syntax:
     # Single-line raw string, unicode or not, starting with a SQL keyword
     - match: (?={{sql_indicator}})
-      set: single-quoted-sql-raw-u-string-body
+      embed: scope:source.sql.embedded.python.single-quoted-raw-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: '{{no_escape_behind}}(?:('')|(\n))'
+      escape_captures:
+        1: punctuation.definition.string.end.python
+        2: invalid.illegal.unclosed-string.python
+      pop: 1
     # Single-line raw string, unicode or not, treated as regex
     - match: (?=\S)
       set: single-quoted-regexp-raw-u-string-body
@@ -3842,14 +3894,6 @@ contexts:
   single-quoted-regexp-raw-u-string-content:
     - include: string-prototype
     - include: string-placeholders
-
-  single-quoted-sql-raw-u-string-body:
-    - meta_include_prototype: false
-    - include: single-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.single-quoted-raw-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?={{no_escape_behind}}['\n])
 
   single-quoted-sql-raw-u-string-content:
     - include: string-prototype
@@ -3904,7 +3948,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-plain-raw-f-string-body
+      set:
+        - after-expression
+        - single-quoted-plain-raw-f-string-body
 
   single-quoted-plain-raw-f-string-body:
     - meta_include_prototype: false
@@ -3923,7 +3969,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-raw-f-string-body
+      set:
+        - after-expression
+        - single-quoted-raw-f-string-body
 
   single-quoted-raw-f-string-body:
     - meta_include_prototype: false
@@ -3945,7 +3993,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-b-string-body
+      set:
+        - after-expression
+        - single-quoted-b-string-body
 
   single-quoted-b-string-body:
     - meta_include_prototype: false
@@ -3964,7 +4014,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-f-string-body
+      set:
+        - after-expression
+        - single-quoted-f-string-body
 
   single-quoted-f-string-body:
     - meta_include_prototype: false
@@ -4025,7 +4077,9 @@ contexts:
       captures:
         1: storage.type.string.python
         2: meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-      set: single-quoted-u-string-body
+      set:
+        - after-expression
+        - single-quoted-u-string-body
 
   single-quoted-u-string-body:
     - meta_include_prototype: false
@@ -4036,7 +4090,13 @@ contexts:
   single-quoted-u-string-syntax:
     # Single-line string, unicode or not, starting with a SQL keyword
     - match: (?={{sql_indicator}})
-      set: single-quoted-sql-u-string-body
+      embed: scope:source.sql.embedded.python.single-quoted-u-string
+      embed_scope: meta.string.python source.sql.embedded.python
+      escape: '{{no_escape_behind}}(?:('')|(\n))'
+      escape_captures:
+        1: punctuation.definition.string.end.python
+        2: invalid.illegal.unclosed-string.python
+      pop: 1
     # Single-line string, unicode or not
     - match: (?=\S)
       set: single-quoted-plain-u-string-body
@@ -4046,14 +4106,6 @@ contexts:
     - meta_content_scope: meta.string.python string.quoted.single.python
     - include: single-quoted-string-end
     - include: single-quoted-u-string-content
-
-  single-quoted-sql-u-string-body:
-    - meta_include_prototype: false
-    - include: single-quoted-string-end
-    - match: ''
-      embed: scope:source.sql.embedded.python.single-quoted-u-string
-      embed_scope: meta.string.python source.sql.embedded.python
-      escape: (?={{no_escape_behind}}['\n])
 
   single-quoted-u-string-content:
     - include: string-prototype
