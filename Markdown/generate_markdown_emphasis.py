@@ -137,9 +137,9 @@ def generate_section(template: TemplateSection, variant: Variant, context_names:
 def generate_prelude(variant: Variant) -> str:
     lines = [
         f"  {variant.prefix}-inlines:",
-        "    - include: hard-line-breaks",
         f"    - include: {variant.prefix}-code-spans",
         f"    - include: {variant.prefix}-emphasis",
+        "    - include: hard-line-breaks",
         "    - include: inline-common",
         "",
         f"  {variant.prefix}-emphasis:",

@@ -3036,8 +3036,8 @@ contexts:
       fail: strikethrough-tilde
 
   emphasis-content:
-    - include: hard-line-breaks
     - include: code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ INLINE: EMPHASIS PROTOTYPES ]############################################
@@ -4140,9 +4140,9 @@ contexts:
 ###[ GENERATED: BLOCK QUOTE INLINES ]#########################################
 
   block-quote-inlines:
-    - include: hard-line-breaks
     - include: block-quote-code-spans
     - include: block-quote-emphasis
+    - include: hard-line-breaks
     - include: inline-common
 
   block-quote-emphasis:
@@ -4430,16 +4430,16 @@ contexts:
 
   block-quote-emphasis-content:
     - include: block-quote-punctuations
-    - include: hard-line-breaks
     - include: block-quote-code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ GENERATED: BLOCK QUOTE NESTED INLINES ]##################################
 
   block-quote-nested-inlines:
-    - include: hard-line-breaks
     - include: block-quote-nested-code-spans
     - include: block-quote-nested-emphasis
+    - include: hard-line-breaks
     - include: inline-common
 
   block-quote-nested-emphasis:
@@ -4727,16 +4727,16 @@ contexts:
 
   block-quote-nested-emphasis-content:
     - include: block-quote-nested-punctuations
-    - include: hard-line-breaks
     - include: block-quote-nested-code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ GENERATED: BLOCK QUOTE FOOTNOTE INLINES ]################################
 
   block-quote-footnote-inlines:
-    - include: hard-line-breaks
     - include: block-quote-footnote-code-spans
     - include: block-quote-footnote-emphasis
+    - include: hard-line-breaks
     - include: inline-common
 
   block-quote-footnote-emphasis:
@@ -5024,16 +5024,16 @@ contexts:
 
   block-quote-footnote-emphasis-content:
     - include: block-quote-punctuations
-    - include: hard-line-breaks
     - include: block-quote-footnote-code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ GENERATED: LIST INLINES ]################################################
 
   list-inlines:
-    - include: hard-line-breaks
     - include: list-code-spans
     - include: list-emphasis
+    - include: hard-line-breaks
     - include: inline-common
 
   list-emphasis:
@@ -5319,16 +5319,16 @@ contexts:
       fail: list-strikethrough-tilde
 
   list-emphasis-content:
-    - include: hard-line-breaks
     - include: list-code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ GENERATED: FOOTNOTE INLINES ]############################################
 
   footnote-inlines:
-    - include: hard-line-breaks
     - include: footnote-code-spans
     - include: footnote-emphasis
+    - include: hard-line-breaks
     - include: inline-common
 
   footnote-emphasis:
@@ -5614,16 +5614,16 @@ contexts:
       fail: footnote-strikethrough-tilde
 
   footnote-emphasis-content:
-    - include: hard-line-breaks
     - include: footnote-code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ GENERATED: SINGLE LINE INLINES ]#########################################
 
   line-inlines:
-    - include: hard-line-breaks
     - include: line-code-spans
     - include: line-emphasis
+    - include: hard-line-breaks
     - include: inline-common
 
   line-emphasis:
@@ -5909,8 +5909,8 @@ contexts:
       fail: line-strikethrough-tilde
 
   line-emphasis-content:
-    - include: hard-line-breaks
     - include: line-code-spans
+    - include: hard-line-breaks
     - include: inline-common
 
 ###[ END GENERATED: CONTAINER INLINES ]#######################################
