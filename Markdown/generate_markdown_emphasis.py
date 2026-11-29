@@ -107,6 +107,7 @@ def generate_prelude(variant: Variant) -> str:
         f"  {variant.prefix}-emphasis:",
         f"    - include: {variant.prefix}-bold",
         f"    - include: {variant.prefix}-italic",
+        f"    - include: {variant.prefix}-highlight",
         f"    - include: {variant.prefix}-strikethrough",
     ]
     return "\n".join(lines)
