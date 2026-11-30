@@ -497,7 +497,12 @@ contexts:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       push: dml-update
-    - match: \b(?i:(?:insert\s+into|truncate))\b
+    - match: \b(?i:insert)\b
+      scope: keyword.other.dml.sql
+      push:
+        - expect-table-name
+        - dml-insert
+    - match: \b(?i:truncate)\b
       scope: keyword.other.dml.sql
       push: expect-table-name
     - include: set-statements
@@ -513,6 +518,12 @@ contexts:
       push: table-name-or-subquery
     - match: \b(?i:asc|desc)\b
       scope: keyword.other.order.sql
+
+  dml-insert:
+    - match: \b(?i:into)\b
+      scope: keyword.other.dml.sql
+    - match: (?=\S)
+      pop: 1
 
   dml-delete:
     - include: expect-table-name
