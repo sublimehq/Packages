@@ -519,6 +519,9 @@ contexts:
     - match: \b(?i:modify)\b
       scope: keyword.other.ddl.sql
       push: alter-table-modify-target
+    - match: \b(?i:alter)\b(?=\s+(?i:column)\b)
+      scope: keyword.other.ddl.sql
+      push: alter-table-modify-target
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
       push: alter-table-rename-target
@@ -660,7 +663,7 @@ contexts:
     - match: (?=\S)
       set:
         - maybe-type-modifier
-        - expect-type
+        - maybe-type
         - expect-column-name-declaration
         - maybe-condition
         - maybe-column
@@ -813,6 +816,8 @@ contexts:
       set: set-other-assignment
     - include: variables
     - include: assignment-operators
+    - match: \b(?i:default)\b
+      scope: storage.modifier.mysql
 
   set-password:
     # https://mariadb.com/kb/en/set-password
@@ -1764,6 +1769,12 @@ contexts:
     - match: \b(?i:set)\b
       scope: storage.type.sql
       set: maybe-group
+
+  maybe-type:
+    - meta_include_prototype: false
+    - match: (?=\b(?i:SET)\b)
+      pop: 1
+    - include: expect-type
 
   maybe-type-modifier:
     - meta_prepend: true
