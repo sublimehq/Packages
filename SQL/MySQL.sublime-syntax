@@ -718,9 +718,6 @@ contexts:
   dml-statements:
     - meta_append: true
     - include: index-hint-lists
-    - match: \b(?i:insert(?:\s+ignore)?(?:\s+into)?)\b
-      scope: keyword.other.dml.sql
-      push: expect-table-name
     - match: \b(?i:replace\s+(?:into)?)\b
       scope: keyword.other.dml.sql
       push: expect-table-name
@@ -732,6 +729,11 @@ contexts:
     - match: \b(?i:load\s+data)\b
       scope: keyword.other.dml.mysql
       push: dml-load-data
+
+  dml-insert:
+    - meta_prepend: true
+    - match: \b(?i:ignore)\b
+      scope: keyword.other.dml.sql
 
   join-expressions:
     # https://mariadb.com/kb/en/join-syntax

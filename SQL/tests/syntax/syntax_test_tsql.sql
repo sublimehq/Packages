@@ -408,7 +408,8 @@ EndSave:
 -------------
 
 INSERT INTO my_table (foo, bar)
--- ^^^^^^^^ keyword.other.dml
+-- ^^^ keyword.other.dml
+--     ^^^^ keyword.other.dml
 --          ^^^^^^^^^^^^^^^^^^^^ - meta.function-call - support
 --          ^^^^^^^^ meta.table-name
 --                   ^ punctuation.section.group.begin
@@ -420,7 +421,8 @@ VALUES (2, 'two'),
        (3, 'three')
 
 INSERT INTO #my_table
--- ^^^^^^^^ keyword.other.dml
+-- ^^^ keyword.other.dml
+--     ^^^^ keyword.other.dml
 --          ^^^^^^^^^ meta.table-name - meta.function-call - support
 VALUES (2, 'two'),
 -- ^^^ keyword.other.dml.II
@@ -1207,7 +1209,8 @@ CREATE TABLE dbo.T1
 );
 -- <- meta.group.table-columns punctuation.section.group.end
 INSERT INTO T1 DEFAULT VALUES;
--- ^^^^^^^^ keyword.other.dml
+-- ^^^ keyword.other.dml
+--     ^^^^ keyword.other.dml
 --          ^^ meta.table-name
 --             ^^^^^^^^^^^^^^ keyword.other.dml.II
 --                           ^ punctuation.terminator.statement
@@ -2552,7 +2555,8 @@ CREATE TABLE #SampleTempTable (id INT, message nvarchar(50));
 --           ^^^^^^^^^^^^^^^^ meta.table.sql entity.name.struct.table.sql
 --           ^ punctuation.definition.variable.tsql
 INSERT INTO #SampleTempTable VALUES (null, 'hello');
--- ^^^^^^^^ keyword.other.dml.sql
+-- ^^^ keyword.other.dml.sql
+--     ^^^^ keyword.other.dml.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql - punctuation
 INSERT INTO #SampleTempTable VALUES (10, null);

@@ -1797,7 +1797,8 @@ foo << bar.to_s if baz.include?(x)
 _query = <<-SQL
   INSERT INTO table
 #^^^^^^^^^^^^^^^^^^ meta.string.heredoc.ruby source.sql.embedded.ruby
-# ^^^^^^^^^^^ keyword.other.dml.sql
+# ^^^^^^ keyword.other.dml.sql
+#        ^^^^ keyword.other.dml.sql
 #             ^^^^^ meta.table-name.sql
   VALUES (1, 2, 3)
 SQL
