@@ -2832,6 +2832,22 @@ ALTER TABLE tbl_name
 --                                                    ^^^^^ keyword.other.position.sql
 --                                                          ^^^ meta.column-name.sql
 
+ALTER TABLE abc
+    ALTER COLUMN subject_type SET DEFAULT 'User',
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--  ^^^^^ keyword.other.ddl.sql
+--       ^ - keyword
+--        ^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^^^^^^^^^^^ meta.statement.set.sql
+--                            ^^^ keyword.other.dml.sql
+--                                ^^^^^^^ storage.modifier.mysql
+--                                        ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                        ^ punctuation.definition.string.begin.sql
+--                                             ^ punctuation.definition.string.end.sql
+--                                              ^ punctuation.separator.sequence.sql
+    ALGORITHM = INSTANT;
+
 -- ----------------------------------------------------------------------------
 --   DROP [COLUMN] [IF EXISTS] col_name [RESTRICT|CASCADE]
 --   DROP PRIMARY KEY
