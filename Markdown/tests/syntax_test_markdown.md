@@ -3419,6 +3419,10 @@ with a *second* line.
 
 # TEST: TABLES ################################################################
 
+A paragraph line with `code`, *emphasis*, [a link](https://example.com) and no pipe.
+| <- meta.paragraph.markdown - meta.table
+|^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.paragraph.markdown - meta.table
+
 | foo | bar |
 |^^^^^^^^^^^^^ meta.table.header
 | <- punctuation.separator.table-cell
