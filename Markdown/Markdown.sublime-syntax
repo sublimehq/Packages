@@ -322,9 +322,20 @@ variables:
   table_cell: |-
     (?x:
       # Pipes inside other inline spans (such as emphasis, code, etc.) will not break a cell,
-      # emphasis in table cells can't span multiple lines
+      # emphasis in table cells can't span multiple lines.
+      # The alternatives of `balance_square_brackets_pipes_and_emphasis` are inlined
+      # rather than included, because that variable carries its own `+`, and a
+      # repetition nested in this one backtracks exponentially in regex engines
+      # that backtrack, on every line that is not a table row.
       (?:
-        {{balance_square_brackets_pipes_and_emphasis}}
+        \\.                # maybe escaped character (be lazy)
+      | [^\[\]`_*|]        # anything that isn't a square bracket, backtick or emphasis or table cell separator
+      | {{backticks}}      # inline code
+      | \[ (?:             # nested square brackets (one level deep)
+          \\.              #  maybe escaped character (be lazy)
+        | [^\[\]`_*|]      #  anything that isn't a square bracket, backtick or emphasis or table cell separator
+        | {{backticks}}    #  inline code
+        )* \]              #  closing square bracket
       | {{balanced_emphasis}}
       )+  # at least one character
     )
