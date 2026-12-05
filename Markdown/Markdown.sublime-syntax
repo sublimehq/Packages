@@ -440,6 +440,9 @@ variables:
   italic_underscore_begin: \b_(?=\S)(?!_)
   italic_underscore_end: _(?=_*\b)
 
+  highlight_begin: ==(?![=>\s])  # 2x = but no =>
+  highlight_end: ==(?!=)  # 2x =
+
   strikethrough_begin: ~~(?![~}>\s])
   strikethrough_end: ~~(?:(?!~)|(?=~~}|~>))
 
@@ -2715,6 +2718,7 @@ contexts:
   emphasis:
     - include: bold
     - include: italic
+    - include: highlight
     - include: strikethrough
 
   images:
@@ -2824,6 +2828,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: bold-after-bold-italic-asterisk-body
     - include: emphasis-content
+    - include: highlight
     - include: strikethrough
 
   bold-after-bold-italic-asterisk-body:
@@ -2862,6 +2867,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: bold-after-bold-italic-underscore-body
     - include: emphasis-content
+    - include: highlight
     - include: strikethrough
 
   bold-after-bold-italic-underscore-body:
@@ -2915,6 +2921,7 @@ contexts:
   bold-content:
     - include: emphasis-content
     - include: italic
+    - include: highlight
     - include: strikethrough
 
   italic:
@@ -2969,7 +2976,35 @@ contexts:
     - include: emphasis-content
     - include: bold
     - include: italic-branches
+    - include: highlight
     - include: strikethrough
+
+  highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: highlight-equal
+      branch:
+        - highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: highlight-equal-body
+
+  highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: highlight-equal-fail
+    - include: highlight-equal-end
+    - include: emphasis-content
+    - include: bold
+    - include: italic
+
+  highlight-equal-fail:
+    - match: '{{emphasis_end}}'
+      fail: highlight-equal
 
   strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
@@ -3007,6 +3042,11 @@ contexts:
   no-emphasis:
     - meta_include_prototype: false
     - match: '[*_]'
+      pop: 1
+
+  no-highlight:
+    - meta_include_prototype: false
+    - match: ==
       pop: 1
 
   no-strikethrough:
@@ -3082,11 +3122,17 @@ contexts:
       scope: punctuation.definition.italic.end.markdown
       pop: 1
 
+  highlight-equal-end:
+    - match: '{{highlight_end}}'
+      scope: punctuation.definition.highlight.end.markdown
+      pop: 1
+    - match: '[ \t]*=+'
+
   strikethrough-tilde-end:
     - match: '{{strikethrough_end}}'  # 2x ~ maybe followed by ~> or ~~}
       scope: punctuation.definition.strikethrough.end.markdown
       pop: 1
-    - match: ~+(?:(?!~)|(?=~~}|~>))  # any number of ~ maybe followed by ~> or ~~}
+    - match: '[ \t]*~+(?:(?!~)|(?=~~}|~>))'  # any number of ~ maybe followed by ~> or ~~}
 
 ###[ INLINE: IMAGES ]#########################################################
 
@@ -4096,6 +4142,7 @@ contexts:
   block-quote-emphasis:
     - include: block-quote-bold
     - include: block-quote-italic
+    - include: block-quote-highlight
     - include: block-quote-strikethrough
 
   block-quote-bold:
@@ -4143,6 +4190,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: block-quote-bold-after-bold-italic-asterisk-body
     - include: block-quote-emphasis-content
+    - include: block-quote-highlight
     - include: block-quote-strikethrough
 
   block-quote-bold-after-bold-italic-asterisk-body:
@@ -4181,6 +4229,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: block-quote-bold-after-bold-italic-underscore-body
     - include: block-quote-emphasis-content
+    - include: block-quote-highlight
     - include: block-quote-strikethrough
 
   block-quote-bold-after-bold-italic-underscore-body:
@@ -4234,6 +4283,7 @@ contexts:
   block-quote-bold-content:
     - include: block-quote-emphasis-content
     - include: block-quote-italic
+    - include: block-quote-highlight
     - include: block-quote-strikethrough
 
   block-quote-italic:
@@ -4288,7 +4338,35 @@ contexts:
     - include: block-quote-emphasis-content
     - include: block-quote-bold
     - include: block-quote-italic-branches
+    - include: block-quote-highlight
     - include: block-quote-strikethrough
+
+  block-quote-highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: block-quote-highlight-equal
+      branch:
+        - block-quote-highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  block-quote-highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: block-quote-highlight-equal-body
+
+  block-quote-highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: block-quote-highlight-equal-fail
+    - include: highlight-equal-end
+    - include: block-quote-emphasis-content
+    - include: block-quote-bold
+    - include: block-quote-italic
+
+  block-quote-highlight-equal-fail:
+    - match: '{{block_quote_emphasis_end}}'
+      fail: block-quote-highlight-equal
 
   block-quote-strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
@@ -4332,6 +4410,7 @@ contexts:
   block-quote-nested-emphasis:
     - include: block-quote-nested-bold
     - include: block-quote-nested-italic
+    - include: block-quote-nested-highlight
     - include: block-quote-nested-strikethrough
 
   block-quote-nested-bold:
@@ -4379,6 +4458,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: block-quote-nested-bold-after-bold-italic-asterisk-body
     - include: block-quote-nested-emphasis-content
+    - include: block-quote-nested-highlight
     - include: block-quote-nested-strikethrough
 
   block-quote-nested-bold-after-bold-italic-asterisk-body:
@@ -4417,6 +4497,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: block-quote-nested-bold-after-bold-italic-underscore-body
     - include: block-quote-nested-emphasis-content
+    - include: block-quote-nested-highlight
     - include: block-quote-nested-strikethrough
 
   block-quote-nested-bold-after-bold-italic-underscore-body:
@@ -4470,6 +4551,7 @@ contexts:
   block-quote-nested-bold-content:
     - include: block-quote-nested-emphasis-content
     - include: block-quote-nested-italic
+    - include: block-quote-nested-highlight
     - include: block-quote-nested-strikethrough
 
   block-quote-nested-italic:
@@ -4524,7 +4606,35 @@ contexts:
     - include: block-quote-nested-emphasis-content
     - include: block-quote-nested-bold
     - include: block-quote-nested-italic-branches
+    - include: block-quote-nested-highlight
     - include: block-quote-nested-strikethrough
+
+  block-quote-nested-highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: block-quote-nested-highlight-equal
+      branch:
+        - block-quote-nested-highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  block-quote-nested-highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: block-quote-nested-highlight-equal-body
+
+  block-quote-nested-highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: block-quote-nested-highlight-equal-fail
+    - include: highlight-equal-end
+    - include: block-quote-nested-emphasis-content
+    - include: block-quote-nested-bold
+    - include: block-quote-nested-italic
+
+  block-quote-nested-highlight-equal-fail:
+    - match: '{{block_quote_nested_emphasis_end}}'
+      fail: block-quote-nested-highlight-equal
 
   block-quote-nested-strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
@@ -4568,6 +4678,7 @@ contexts:
   block-quote-footnote-emphasis:
     - include: block-quote-footnote-bold
     - include: block-quote-footnote-italic
+    - include: block-quote-footnote-highlight
     - include: block-quote-footnote-strikethrough
 
   block-quote-footnote-bold:
@@ -4615,6 +4726,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: block-quote-footnote-bold-after-bold-italic-asterisk-body
     - include: block-quote-footnote-emphasis-content
+    - include: block-quote-footnote-highlight
     - include: block-quote-footnote-strikethrough
 
   block-quote-footnote-bold-after-bold-italic-asterisk-body:
@@ -4653,6 +4765,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: block-quote-footnote-bold-after-bold-italic-underscore-body
     - include: block-quote-footnote-emphasis-content
+    - include: block-quote-footnote-highlight
     - include: block-quote-footnote-strikethrough
 
   block-quote-footnote-bold-after-bold-italic-underscore-body:
@@ -4706,6 +4819,7 @@ contexts:
   block-quote-footnote-bold-content:
     - include: block-quote-footnote-emphasis-content
     - include: block-quote-footnote-italic
+    - include: block-quote-footnote-highlight
     - include: block-quote-footnote-strikethrough
 
   block-quote-footnote-italic:
@@ -4760,7 +4874,35 @@ contexts:
     - include: block-quote-footnote-emphasis-content
     - include: block-quote-footnote-bold
     - include: block-quote-footnote-italic-branches
+    - include: block-quote-footnote-highlight
     - include: block-quote-footnote-strikethrough
+
+  block-quote-footnote-highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: block-quote-footnote-highlight-equal
+      branch:
+        - block-quote-footnote-highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  block-quote-footnote-highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: block-quote-footnote-highlight-equal-body
+
+  block-quote-footnote-highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: block-quote-footnote-highlight-equal-fail
+    - include: highlight-equal-end
+    - include: block-quote-footnote-emphasis-content
+    - include: block-quote-footnote-bold
+    - include: block-quote-footnote-italic
+
+  block-quote-footnote-highlight-equal-fail:
+    - match: '{{block_quote_footnote_emphasis_end}}'
+      fail: block-quote-footnote-highlight-equal
 
   block-quote-footnote-strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
@@ -4804,6 +4946,7 @@ contexts:
   list-emphasis:
     - include: list-bold
     - include: list-italic
+    - include: list-highlight
     - include: list-strikethrough
 
   list-bold:
@@ -4851,6 +4994,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: list-bold-after-bold-italic-asterisk-body
     - include: list-emphasis-content
+    - include: list-highlight
     - include: list-strikethrough
 
   list-bold-after-bold-italic-asterisk-body:
@@ -4889,6 +5033,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: list-bold-after-bold-italic-underscore-body
     - include: list-emphasis-content
+    - include: list-highlight
     - include: list-strikethrough
 
   list-bold-after-bold-italic-underscore-body:
@@ -4942,6 +5087,7 @@ contexts:
   list-bold-content:
     - include: list-emphasis-content
     - include: list-italic
+    - include: list-highlight
     - include: list-strikethrough
 
   list-italic:
@@ -4996,7 +5142,35 @@ contexts:
     - include: list-emphasis-content
     - include: list-bold
     - include: list-italic-branches
+    - include: list-highlight
     - include: list-strikethrough
+
+  list-highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: list-highlight-equal
+      branch:
+        - list-highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  list-highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: list-highlight-equal-body
+
+  list-highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: list-highlight-equal-fail
+    - include: highlight-equal-end
+    - include: list-emphasis-content
+    - include: list-bold
+    - include: list-italic
+
+  list-highlight-equal-fail:
+    - match: '{{list_emphasis_end}}'
+      fail: list-highlight-equal
 
   list-strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
@@ -5039,6 +5213,7 @@ contexts:
   footnote-emphasis:
     - include: footnote-bold
     - include: footnote-italic
+    - include: footnote-highlight
     - include: footnote-strikethrough
 
   footnote-bold:
@@ -5086,6 +5261,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: footnote-bold-after-bold-italic-asterisk-body
     - include: footnote-emphasis-content
+    - include: footnote-highlight
     - include: footnote-strikethrough
 
   footnote-bold-after-bold-italic-asterisk-body:
@@ -5124,6 +5300,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: footnote-bold-after-bold-italic-underscore-body
     - include: footnote-emphasis-content
+    - include: footnote-highlight
     - include: footnote-strikethrough
 
   footnote-bold-after-bold-italic-underscore-body:
@@ -5177,6 +5354,7 @@ contexts:
   footnote-bold-content:
     - include: footnote-emphasis-content
     - include: footnote-italic
+    - include: footnote-highlight
     - include: footnote-strikethrough
 
   footnote-italic:
@@ -5231,7 +5409,35 @@ contexts:
     - include: footnote-emphasis-content
     - include: footnote-bold
     - include: footnote-italic-branches
+    - include: footnote-highlight
     - include: footnote-strikethrough
+
+  footnote-highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: footnote-highlight-equal
+      branch:
+        - footnote-highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  footnote-highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: footnote-highlight-equal-body
+
+  footnote-highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: footnote-highlight-equal-fail
+    - include: highlight-equal-end
+    - include: footnote-emphasis-content
+    - include: footnote-bold
+    - include: footnote-italic
+
+  footnote-highlight-equal-fail:
+    - match: '{{footnote_emphasis_end}}'
+      fail: footnote-highlight-equal
 
   footnote-strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
@@ -5274,6 +5480,7 @@ contexts:
   line-emphasis:
     - include: line-bold
     - include: line-italic
+    - include: line-highlight
     - include: line-strikethrough
 
   line-bold:
@@ -5321,6 +5528,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: line-bold-after-bold-italic-asterisk-body
     - include: line-emphasis-content
+    - include: line-highlight
     - include: line-strikethrough
 
   line-bold-after-bold-italic-asterisk-body:
@@ -5359,6 +5567,7 @@ contexts:
       scope: markup.italic.markdown punctuation.definition.italic.end.markdown
       set: line-bold-after-bold-italic-underscore-body
     - include: line-emphasis-content
+    - include: line-highlight
     - include: line-strikethrough
 
   line-bold-after-bold-italic-underscore-body:
@@ -5412,6 +5621,7 @@ contexts:
   line-bold-content:
     - include: line-emphasis-content
     - include: line-italic
+    - include: line-highlight
     - include: line-strikethrough
 
   line-italic:
@@ -5466,7 +5676,35 @@ contexts:
     - include: line-emphasis-content
     - include: line-bold
     - include: line-italic-branches
+    - include: line-highlight
     - include: line-strikethrough
+
+  line-highlight:
+    # https://github.github.com/gfm/#strikethrough-extension-
+    - match: (?={{highlight_begin}})
+      branch_point: line-highlight-equal
+      branch:
+        - line-highlight-equal
+        - no-highlight
+    - match: =+(?![=>\s])  # any number of = not looking like =>
+
+  line-highlight-equal:
+    - meta_include_prototype: false
+    - match: '{{highlight_begin}}'
+      scope: punctuation.definition.highlight.begin.markdown
+      set: line-highlight-equal-body
+
+  line-highlight-equal-body:
+    - meta_scope: markup.highlight.markdown
+    - include: line-highlight-equal-fail
+    - include: highlight-equal-end
+    - include: line-emphasis-content
+    - include: line-bold
+    - include: line-italic
+
+  line-highlight-equal-fail:
+    - match: '{{line_emphasis_end}}'
+      fail: line-highlight-equal
 
   line-strikethrough:
     # https://github.github.com/gfm/#strikethrough-extension-
