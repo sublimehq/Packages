@@ -210,6 +210,326 @@ hello++
 #^^^^ constant.other.range
 #    ^ punctuation.definition.set.end.regexp
 
+[[]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^ punctuation.definition.set.end.regexp
+abc
+# <- - meta.set.regexp
+#^^ - meta.set.regexp
+
+[[]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^ punctuation.definition.set.end.regexp
+#  ^ - meta.set.regexp - punctuation.definition.set
+
+[[]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^ punctuation.definition.set.end.regexp
+#  ^^^ - meta.set.regexp
+
+[^[]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^ keyword.operator.logical.regexp
+# ^ - punctuation.definition.set
+#  ^ punctuation.definition.set.end.regexp
+#   ^^^ - meta.set.regexp
+
+[[^]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^^ - punctuation.definition.set - keyword.operator.logical.regexp
+#  ^ punctuation.definition.set.end.regexp
+#   ^ - meta.set.regexp - punctuation.definition.set
+
+[[a]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+#  ^ punctuation.definition.set.end.regexp
+#   ^^^ - meta.set.regexp
+
+[a[b]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+# ^ - punctuation.definition.set
+#   ^ punctuation.definition.set.end.regexp
+#    ^^^ - meta.set.regexp
+
+[][]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^^ - punctuation.definition.set
+#  ^ punctuation.definition.set.end.regexp
+#   ^^^ - meta.set.regexp
+
+[^][]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+#^ keyword.operator.logical.regexp
+# ^^ - punctuation.definition.set
+#   ^ punctuation.definition.set.end.regexp
+#    ^^^ - meta.set.regexp
+
+[[-z]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+#^^^ constant.other.range.regexp - punctuation.definition.set
+# ^ punctuation.separator.sequence.regexp
+#   ^ punctuation.definition.set.end.regexp
+
+[[-]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^^ - punctuation.definition.set - constant.other.range.regexp
+#  ^ punctuation.definition.set.end.regexp
+
+[[-\]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp - meta.set meta.set
+#^^^^ constant.other.range.regexp - punctuation.definition.set
+# ^ punctuation.separator.sequence.regexp
+#  ^^ constant.character.escape.regexp
+#    ^ punctuation.definition.set.end.regexp
+
+[[\]]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^^ constant.character.escape.regexp
+#   ^ punctuation.definition.set.end.regexp
+#    ^^^ - meta.set.regexp
+
+[[(]\s*[0-9]+
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+#  ^ punctuation.definition.set.end.regexp
+#   ^^ keyword.control.character-class.regexp - meta.set.regexp
+#     ^ keyword.operator.quantifier.regexp - meta.set.regexp
+#      ^^^^^ meta.set.regexp - meta.set meta.set
+#      ^ punctuation.definition.set.begin.regexp
+#       ^^^ constant.other.range.regexp
+#          ^ punctuation.definition.set.end.regexp
+#           ^ keyword.operator.quantifier.regexp - meta.set.regexp
+
+[[a-z][b]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^^^ constant.other.range.regexp
+#    ^ punctuation.definition.set.end.regexp
+#     ^^^ meta.set.regexp - meta.set meta.set
+#     ^ punctuation.definition.set.begin.regexp
+#       ^ punctuation.definition.set.end.regexp
+
+[[[a]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+#^^ - punctuation.definition.set
+#   ^ punctuation.definition.set.end.regexp
+#    ^ - meta.set.regexp
+
+[[a[]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+#^^^ - punctuation.definition.set
+#   ^ punctuation.definition.set.end.regexp
+#    ^ - meta.set.regexp
+
+[[:alpha:]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^^^^^^ meta.set.regexp
+#^^^^^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^^^^^^ constant.other.posix-class.regexp
+#        ^ punctuation.definition.set.end.regexp
+#         ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[:^alpha:]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^^^^^^^ constant.other.posix-class.regexp
+#  ^ keyword.operator.logical.regexp
+#         ^ punctuation.definition.set.end.regexp
+#          ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[:alpha:]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^^^^ meta.set.regexp - meta.set meta.set
+#^^^^^^^ - constant.other.posix-class.regexp
+#       ^ punctuation.definition.set.end.regexp
+
+[[:alpha:][a]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^^^^^^ constant.other.posix-class.regexp
+#        ^ punctuation.definition.set.end.regexp
+#         ^^^ meta.set.regexp - meta.set meta.set
+#         ^ - punctuation.definition.set
+#           ^ punctuation.definition.set.end.regexp
+
+[[a[:alpha:]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+#  ^^^^^^^^^ meta.set.regexp meta.set.regexp
+#  ^ punctuation.definition.set.begin.regexp
+#   ^^^^^^^ constant.other.posix-class.regexp
+#          ^ punctuation.definition.set.end.regexp
+#           ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[A-Z]-[0-9]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^^ constant.other.range.regexp
+#    ^ punctuation.definition.set.end.regexp
+#     ^ meta.set.regexp - meta.set meta.set - constant.other.range.regexp
+#      ^^^^^ meta.set.regexp meta.set.regexp
+#      ^ punctuation.definition.set.begin.regexp
+#       ^^^ constant.other.range.regexp
+#          ^ punctuation.definition.set.end.regexp
+#           ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[a-z-[0-9]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp constant.other.range.regexp - meta.set meta.set
+#   ^ meta.set.regexp - meta.set meta.set - constant.other.range.regexp
+#    ^^^^^ meta.set.regexp meta.set.regexp
+#    ^ punctuation.definition.set.begin.regexp
+#     ^^^ constant.other.range.regexp
+#        ^ punctuation.definition.set.end.regexp
+#         ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[a-z]&&[^bc]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^^ constant.other.range.regexp
+#    ^ punctuation.definition.set.end.regexp
+#     ^^ meta.set.regexp keyword.operator.intersection.regexp - meta.set meta.set
+#       ^^^^^ meta.set.regexp meta.set.regexp
+#       ^ punctuation.definition.set.begin.regexp
+#        ^ keyword.operator.logical.regexp
+#           ^ punctuation.definition.set.end.regexp
+#            ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[a-z][^\x{00}-\x{7F}]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp meta.set.regexp
+#     ^^^^^^^^^^^^^^^^ meta.set.regexp meta.set.regexp
+#     ^ punctuation.definition.set.begin.regexp
+#      ^ keyword.operator.logical.regexp
+#       ^^^^^^^^^^^^^ constant.other.range.regexp
+#                    ^ punctuation.definition.set.end.regexp
+#                     ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[\S&&[^\\']]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^^^^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^ keyword.control.character-class.regexp
+#   ^^ keyword.operator.intersection.regexp
+#     ^^^^^^ meta.set.regexp meta.set.regexp meta.set.regexp
+#     ^ punctuation.definition.set.begin.regexp
+#      ^ keyword.operator.logical.regexp
+#       ^^ constant.character.escape.regexp
+#          ^ punctuation.definition.set.end.regexp
+#           ^ meta.set.regexp meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set meta.set
+#            ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[[:alpha:]]&&[^a-f]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^^^^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^^^^^^^^ meta.set.regexp meta.set.regexp meta.set.regexp
+# ^ punctuation.definition.set.begin.regexp
+#  ^^^^^^^ constant.other.posix-class.regexp
+#         ^ punctuation.definition.set.end.regexp
+#          ^ meta.set.regexp meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set meta.set
+#           ^^ meta.set.regexp keyword.operator.intersection.regexp - meta.set meta.set
+#             ^^^^^^ meta.set.regexp meta.set.regexp
+#                   ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[^[a-z]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^ meta.set.regexp keyword.operator.logical.regexp - meta.set meta.set
+# ^^^^^ meta.set.regexp meta.set.regexp
+# ^ punctuation.definition.set.begin.regexp
+#  ^^^ constant.other.range.regexp
+#     ^ punctuation.definition.set.end.regexp
+#      ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[[\]]]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^^ constant.character.escape.regexp
+#   ^ punctuation.definition.set.end.regexp
+#    ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+
+[a-z&&[^b]]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp constant.other.range.regexp - meta.set meta.set
+#   ^^ meta.set.regexp keyword.operator.intersection.regexp - meta.set meta.set
+#     ^^^^ meta.set.regexp meta.set.regexp
+#     ^ punctuation.definition.set.begin.regexp
+#      ^ keyword.operator.logical.regexp
+#        ^ punctuation.definition.set.end.regexp
+#         ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+#          ^^^ - meta.set.regexp
+
+[[^a]&&[b]]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp meta.set.regexp
+#^ punctuation.definition.set.begin.regexp
+# ^ keyword.operator.logical.regexp
+#    ^^ meta.set.regexp keyword.operator.intersection.regexp - meta.set meta.set
+#      ^^^ meta.set.regexp meta.set.regexp
+#         ^ meta.set.regexp punctuation.definition.set.end.regexp - meta.set meta.set
+#          ^^^ - meta.set.regexp
+
+[[\w]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^^ keyword.control.character-class.regexp
+#   ^ punctuation.definition.set.end.regexp
+#    ^^^ - meta.set.regexp
+
+[[a][]]foo
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+#  ^ punctuation.definition.set.end.regexp
+#   ^^^ meta.set.regexp - meta.set meta.set
+#   ^ punctuation.definition.set.begin.regexp
+#    ^ - punctuation.definition.set
+#     ^ punctuation.definition.set.end.regexp
+#      ^^^ - meta.set.regexp
+
+[[a-z]&&[^0-9]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp - meta.set meta.set
+#^ - punctuation.definition.set
+# ^^^ constant.other.range.regexp
+#    ^ punctuation.definition.set.end.regexp
+#     ^^ - meta.set.regexp - keyword.operator.intersection.regexp
+#       ^^^^^^ meta.set.regexp - meta.set meta.set
+#       ^ punctuation.definition.set.begin.regexp
+#        ^ keyword.operator.logical.regexp
+#         ^^^ constant.other.range.regexp
+#            ^ punctuation.definition.set.end.regexp
+
 (?:a|b|c)
 #^^^^^^^^ meta.group.regexp
 # <- meta.group.regexp punctuation.section.group.begin.regexp
