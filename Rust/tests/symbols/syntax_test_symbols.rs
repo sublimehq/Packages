@@ -43,3 +43,13 @@ enum AnotherEnum {
     Baz(MyEnum),
 //  @@@ definition
 }
+
+fn refs() {
+// @@@@ definition
+    foo();
+//  @@@ reference
+    iter.collect::<Vec<_>>();
+//       @@@@@@@ reference
+    let _ = collect::<Vec<_>>;
+//          @@@@@@@ none
+}

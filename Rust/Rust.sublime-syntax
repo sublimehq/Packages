@@ -19,6 +19,7 @@ variables:
   # include a word boundary at the end to ensure all possible characters are
   # consumed, to prevent catastrophic backtracking
   identifier: '(?:(?:r\#)?{{non_raw_ident}}\b)'
+  constant_identifier: '\b(?:(?:r#)?[[:upper:]_][[:upper:][:digit:]_]+)\b'
   camel_ident: '\b_*[A-Z][a-zA-Z0-9_]*[a-z][a-zA-Z0-9_]*\b'
   lifetime: '''(?:_|{{identifier}})(?!\'')\b'
   escaped_char: '\\([nrt0\"''\\]|x[0-7]\h|u\{(?:\h_*){1,6}\})'
@@ -238,7 +239,7 @@ contexts:
       scope: keyword.declaration.struct.rust
       push: struct-identifier
 
-    - match: '\bunion\b(?!\s*\()'
+    - match: '\bunion\b(?!\s*(?:\(|::))'
       scope: keyword.declaration.union.rust
       push: union-identifier
 
@@ -773,6 +774,11 @@ contexts:
     - match: '>'
       scope: punctuation.definition.generic.end.rust
       pop: true
+    - include: generic-angles-contents
+    - match: '(?=\S)'
+      pop: true
+
+  generic-angles-contents:
     # match a few constants
     - include: bool
     # bytes must be before types to match the leading `b`
@@ -789,8 +795,6 @@ contexts:
       scope: punctuation.separator.rust
     - match: '\+|='
       scope: keyword.operator.rust
-    - match: '(?=\S)'
-      pop: true
 
   hrtb:
     - match: \bfor\b
@@ -1767,7 +1771,8 @@ contexts:
         1: punctuation.accessor.rust
       set: [static-identifier-path-second, path-after-accessor]
     - include: type-names
-    - include: identifier-names
+    - include: no-path-identifier-names
+    - include: in-path-identifier-names
     - include: immediately-pop
 
   static-identifier-path-second:
@@ -1787,16 +1792,25 @@ contexts:
     - include: comments
     - include: else-pop
 
+  # Omits turbofish-function-identifiers: `identifiers` already dispatches
+  # `ident::` to `static-identifier-path`, keeping `statements` free of
+  # branch_point overhead.
   identifier-names:
     - include: no-path-identifier-names
     - include: no-path-type-names
-    - include: in-path-identifier-names
+    - include: keywords
+    - include: macro-identifiers
+    - include: in-path-type-names
+    - include: function-identifiers
+    - include: constant-identifier-names
+    - include: generic-identifier-names
 
   in-path-identifier-names:
     - include: keywords
     - include: macro-identifiers
     - include: in-path-type-names
     - include: function-identifiers
+    - include: turbofish-function-identifiers
     - include: constant-identifier-names
     - include: generic-identifier-names
 
@@ -1807,7 +1821,7 @@ contexts:
       scope: keyword.other.rust
 
   constant-identifier-names:
-    - match: '\b(?:(?:r#)?[[:upper:]_][[:upper:][:digit:]_]+)\b'
+    - match: '{{constant_identifier}}'
       scope: constant.other.rust
 
   macro-identifiers:
@@ -1851,6 +1865,54 @@ contexts:
   function-identifiers:
     - match: '{{identifier}}(?=\s*\()'
       scope: variable.function.rust
+
+  turbofish-function-identifiers:
+    - match: '(?={{identifier}}\s*::\s*(?:<|/\*))'
+      branch_point: turbofish-function-call
+      branch:
+        - turbofish-function-call
+        - turbofish-non-function
+
+  turbofish-function-call:
+    - match: '({{identifier}})\s*(::)'
+      captures:
+        1: variable.function.rust
+        2: punctuation.accessor.rust
+      set: turbofish-after-accessor
+
+  turbofish-after-accessor:
+    - include: block-comments
+    - match: '<'
+      scope: punctuation.definition.generic.begin.rust
+      set: turbofish-generic-angles-body
+    - match: '(?=\S)|$'
+      fail: turbofish-function-call
+
+  turbofish-generic-angles-body:
+    - meta_scope: meta.generic.rust
+    - include: comments
+    - include: attributes
+    - match: '>'
+      scope: punctuation.definition.generic.end.rust
+      set: turbofish-after-angles
+    - include: generic-angles-contents
+    - match: '(?=\S)'
+      fail: turbofish-function-call
+
+  turbofish-after-angles:
+    - include: block-comments
+    - match: '(?=\()'
+      pop: true
+    - match: '(?=\S)|$'
+      fail: turbofish-function-call
+
+  turbofish-non-function:
+    - match: '{{constant_identifier}}'
+      scope: constant.other.rust
+      pop: true
+    - match: '{{identifier}}'
+      scope: variable.other.rust
+      pop: true
 
   generic-identifier-names:
     - match: '{{identifier}}'
