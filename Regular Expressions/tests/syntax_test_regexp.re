@@ -179,6 +179,11 @@ hello++
 # ^ - constant.other.range
 #  ^ punctuation.definition.set.end.regexp
 
+[[]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^ - punctuation.definition.set.begin.regexp
+# ^ punctuation.definition.set.end.regexp
+
 [-a-n]
 # <- punctuation.definition.set.begin.regexp
 #^ - constant.other.range

@@ -81,6 +81,9 @@ contexts:
       scope: constant.other.posix-class.regexp
     - match: '&&'
       scope: keyword.operator.intersection.regexp
+    # A '[' immediately before the closing ']' is a literal opening bracket,
+    # not the start of an empty nested charset.
+    - match: \[(?=\])
     - include: charsets
 
   anchors:
