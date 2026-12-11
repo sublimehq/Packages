@@ -248,6 +248,7 @@ fn collect_vec() {
 //                                       ^^^^^^^^^ variable.function
 //                                                ^^ punctuation.section.group
 //                                                  ^ punctuation.accessor.dot
+//                                                   ^^^^^^^ variable.function
 //                                                          ^^ punctuation.accessor
 //                                                             ^^^ support.type
 //                                                            ^^^^^^^^ meta.generic
