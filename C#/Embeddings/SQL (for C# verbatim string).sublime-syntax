@@ -15,20 +15,20 @@ contexts:
   comment-prototype:
     - meta_prepend: true
     - include: string-terminator
-    - include: scope:source.cs#string-placeholder-escapes
-    - include: scope:source.cs#extended-verbatim-string-placeholders
+    - include: scope:source.cs.plain#string-placeholder-escapes
+    - include: scope:source.cs.plain#extended-verbatim-string-placeholders
 
   identifier-prototype:
     - meta_prepend: true
     - include: string-terminator
-    - include: scope:source.cs#string-placeholder-escapes
-    - include: scope:source.cs#extended-verbatim-string-placeholders
+    - include: scope:source.cs.plain#string-placeholder-escapes
+    - include: scope:source.cs.plain#extended-verbatim-string-placeholders
 
   string-prototype:
     - meta_prepend: true
     - include: string-terminator
-    - include: scope:source.cs#string-placeholder-escapes
-    - include: scope:source.cs#extended-verbatim-string-placeholders
+    - include: scope:source.cs.plain#string-placeholder-escapes
+    - include: scope:source.cs.plain#extended-verbatim-string-placeholders
 
   double-quoted-identifier-part:
     - match: \"{2}
