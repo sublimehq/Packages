@@ -17,4 +17,4 @@ contexts:
 
   escaped-chars:
     - meta_append: true
-    - include: scope:source.cs#string-escapes
+    - include: scope:source.cs.plain#string-escapes
