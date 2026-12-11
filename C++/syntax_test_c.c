@@ -873,6 +873,46 @@ typedef struct MyStructure {} MyStructure_t;
 /*                          ^ punctuation.section.block.end.c */
 /*                            ^^^^^^^^^^^^^ entity.name.type.typedef.c */
 
+typedef struct MyStructure *MyStructurePtr;
+/* <- keyword.declaration.type.c */
+/*      ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*             ^^^^^^^^^^^ - entity.name - meta.struct */
+/*                         ^ keyword.operator.c */
+/*                          ^^^^^^^^^^^^^^ entity.name.type.typedef.c */
+
+typedef struct MyStructure const *ConstMyStructurePtr;
+/* <- keyword.declaration.type.c */
+/*      ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*             ^^^^^^^^^^^ - entity.name - meta.struct */
+/*                         ^^^^^ storage.modifier.c */
+/*                               ^ keyword.operator.c */
+/*                                ^^^^^^^^^^^^^^^^^^^ entity.name.type.typedef.c */
+
+typedef enum MyEnum MyEnumFn(
+/*      ^^^^ keyword.declaration.enum.c - meta.enum */
+/*           ^^^^^^ - entity.name - meta.enum */
+    struct MyStructure *s);
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*         ^^^^^^^^^^^ - entity.name - meta.struct */
+/*                     ^ keyword.operator.c */
+/*                       ^ punctuation.section.group.end.c - invalid */
+
+typedef struct MyStructure (*MyStructureFn)(int);
+/*             ^^^^^^^^^^^ - variable.function - meta.function-call */
+/*                         ^ punctuation.section.group.begin.c - meta.function-call */
+
+struct MyStructure (*my_structure_fn)(int);
+/*     ^^^^^^^^^^^ - variable.function - meta.function-call */
+/*                 ^ punctuation.section.group.begin.c - meta.function-call */
+
+enum MyEnum (*my_enum_fn)(void);
+/*   ^^^^^^ - variable.function - meta.function-call */
+/*          ^ punctuation.section.group.begin.c - meta.function-call */
+
+union MyUnion (*my_union_fn)(void);
+/*    ^^^^^^^ - variable.function - meta.function-call */
+/*            ^ punctuation.section.group.begin.c - meta.function-call */
+
 /////////////////////////////////////////////
 // Data structures and return values
 /////////////////////////////////////////////
@@ -936,7 +976,116 @@ int main(void)
     struct UI_BoundingBox decorativeBox = {10, titleHeight-3, width-20, height-10};
 /*         ^ - entity.name */
 /*                        ^ - entity.name */
+    struct A *a = other_func((struct A){ .var = p });
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*         ^ - entity.name - meta.struct */
+/*           ^ keyword.operator.c */
+/*            ^ - entity.name - meta.struct */
+/*              ^ keyword.operator.assignment.c */
+/*                ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                          ^ meta.function-call.c meta.group.c punctuation.section.group.begin.c */
+/*                           ^ meta.function-call.c meta.group.c meta.group.c punctuation.section.group.begin.c */
+/*                            ^^^^^^ keyword.declaration.struct.c */
+/*                                     ^ meta.block.c punctuation.section.block.begin.c */
+/*                                       ^ punctuation.accessor.c */
+/*                                        ^^^ variable.other.member.c */
+/*                                                 ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A* a2 = MY_MACRO({});
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*          ^ keyword.operator.c */
+/*            ^^ - entity.name - meta.struct */
+/*                 ^^^^^^^^ meta.function-call.c variable.function.c */
+/*                            ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A **a3 = other_func((struct A){ .var = p });
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^^ keyword.operator.c */
+/*             ^^ - entity.name - meta.struct */
+/*                  ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                                                   ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A const *a4 = other_func((struct A){ .var = p });
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^^^^^ storage.modifier.c */
+/*                 ^ keyword.operator.c */
+/*                  ^^ - entity.name - meta.struct */
+/*                       ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                                                        ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A *const a5 = other_func((struct A){ .var = p });
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^ keyword.operator.c */
+/*            ^^^^^ storage.modifier.c */
+/*                  ^^ - entity.name - meta.struct */
+/*                       ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                                                        ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A const a6 = { .var = p };
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^^^^^ storage.modifier.c */
+/*                 ^^ - entity.name - meta.struct */
+    struct A a7, *a8 = other_func((struct A){ .var = p });
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^^ - entity.name - meta.struct */
+/*             ^ punctuation.separator.c */
+/*               ^ keyword.operator.c */
+/*                     ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                                                      ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A (*fn)(int) = other_func((struct A){ .var = p });
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*         ^ - variable.function - meta.function-call */
+/*           ^ punctuation.section.group.begin.c - meta.function-call */
+/*            ^ keyword.operator.c */
+/*             ^^ - entity.name - meta.struct */
+/*                 ^^^ storage.type.c */
+/*                        ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                                                         ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    enum E (*efn[2])(void) = { NULL, NULL };
+/*       ^ - variable.function - meta.function-call */
+/*         ^ punctuation.section.group.begin.c - meta.function-call */
+    union U (*ufn)(void) = get_ufn((union U){ .var = p });
+/*        ^ - variable.function - meta.function-call */
+/*          ^ punctuation.section.group.begin.c - meta.function-call */
+    struct A *a9 = parse("{hello}");
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^ keyword.operator.c */
+/*            ^^ - entity.name - meta.struct */
+/*                 ^^^^^ meta.function-call.c variable.function.c */
+/*                       ^^^^^^^^^ string.quoted.double.c */
+/*                                ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A *a10 =
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^ keyword.operator.c */
+/*            ^^^ - entity.name - meta.struct */
+        other_func((struct A){ .var = p });
+/*      ^^^^^^^^^^ meta.function-call.c variable.function.c */
+/*                                       ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct A a11 __attribute__((unused)) = { .var = p };
+/*  ^^^^^^ keyword.declaration.struct.c - meta.struct */
+/*           ^^^ - entity.name - meta.struct */
+/*               ^^^^^^^^^^^^^ storage.modifier.c */
+    union U *u = make_u((union U){ .var = p });
+/*  ^^^^^ keyword.declaration.union.c - meta.union */
+/*          ^ keyword.operator.c */
+/*           ^ - entity.name - meta.union */
+/*               ^^^^^^ meta.function-call.c variable.function.c */
+/*                                           ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    enum E *e = make_e((struct A){ .var = p });
+/*  ^^^^ keyword.declaration.enum.c - meta.enum */
+/*         ^ keyword.operator.c */
+/*          ^ - entity.name - meta.enum */
+/*              ^^^^^^ meta.function-call.c variable.function.c */
+/*                                           ^ meta.function-call.c meta.group.c punctuation.section.group.end.c - invalid */
+    struct Local { int x; } loc = { .x = p };
+/*  ^^^^^^ meta.struct.c keyword.declaration.struct.c */
+/*         ^^^^^ meta.struct.c entity.name.struct.c */
+/*               ^ meta.struct.c meta.block.c punctuation.section.block.begin.c */
+/*                        ^ meta.struct.c meta.block.c punctuation.section.block.end.c */
+    struct __attribute__((packed)) PackedLocal { int x; };
+/*  ^^^^^^ meta.struct.c keyword.declaration.struct.c */
+/*         ^^^^^^^^^^^^^ meta.struct.c storage.modifier.c */
+/*                                 ^^^^^^^^^^^ meta.struct.c entity.name.struct.c */
 }
+
+struct ForwardDecl;
+/* <- meta.struct.c keyword.declaration.struct.c */
+/*     ^^^^^^^^^^^ meta.struct.c entity.name.struct.forward-decl.c */
 
 struct foo MACRO {
 /*     ^ entity.name.struct */
@@ -965,6 +1114,28 @@ struct UI_MenuBoxData
     struct UI_ScrollBoxText boxContents[];
 /*         ^ - entity.name */
 /*                          ^ - entity.name */
+    struct UI_MenuBoxData *next;
+/*         ^^^^^^^^^^^^^^ - entity.name */
+/*                        ^ keyword.operator.c */
+/*                         ^^^^ - entity.name */
+    struct UI_MenuBoxData const *parent;
+/*         ^^^^^^^^^^^^^^ - entity.name */
+/*                        ^^^^^ storage.modifier.c */
+/*                              ^ keyword.operator.c */
+/*                               ^^^^^^ - entity.name */
+    struct UI_BoundingBox a, b;
+/*         ^^^^^^^^^^^^^^ - entity.name */
+/*                        ^ - entity.name */
+/*                         ^ punctuation.separator.c */
+    struct UI_MenuBoxData (*clone)(struct UI_MenuBoxData *);
+/*         ^^^^^^^^^^^^^^ - variable.function - meta.function-call */
+/*                        ^ punctuation.section.group.begin.c - meta.function-call */
+    enum UI_Kind (*kind)(void);
+/*       ^^^^^^^ - variable.function - meta.function-call */
+/*               ^ punctuation.section.group.begin.c - meta.function-call */
+    union UI_Value (*value)(void);
+/*        ^^^^^^^^ - variable.function - meta.function-call */
+/*                 ^ punctuation.section.group.begin.c - meta.function-call */
 };
 
 /////////////////////////////////////////////
