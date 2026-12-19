@@ -2781,7 +2781,7 @@ contexts:
       branch_point: eregexp-charset
       branch:
         - eregexp-charset
-        - pattern-charset-fallback
+        - eregexp-charset-fallback
 
   eregexp-charset:
     - meta_include_prototype: false
@@ -2806,7 +2806,7 @@ contexts:
       branch_point: eregexp-group-charset
       branch:
         - eregexp-group-charset
-        - pattern-charset-fallback
+        - eregexp-charset-fallback
 
   eregexp-group-charset:
     - match: (\[)(\^?)
