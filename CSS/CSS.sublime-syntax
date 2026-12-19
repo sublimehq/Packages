@@ -442,6 +442,7 @@ contexts:
     - include: at-property
     - include: at-scope
     - include: at-scroll-timeline
+    - include: at-view-transition
     - include: at-other
 
   nested-at-rules:
@@ -462,6 +463,7 @@ contexts:
     - include: at-property
     - include: at-scope
     - include: at-scroll-timeline
+    - include: at-view-transition
     - include: at-other
 
 ###[ CHARSET AT-RULE ]#########################################################
@@ -1077,6 +1079,22 @@ contexts:
     - include: rule-list-body
     - include: comments
     - include: else-pop
+
+###[ VIEW TRANSITION AT-RULE ]#################################################
+
+  at-view-transition:
+    - match: (@)(?i:view-transition){{break}}
+      scope: keyword.control.directive.css
+      captures:
+        1: punctuation.definition.keyword.css
+      push:
+        - at-view-transition-meta
+        - maybe-property-list
+
+  at-view-transition-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.at-rule.view-transition.css
+    - include: immediately-pop
 
 ###[ OTHER AT-RULE ]###########################################################
 
