@@ -2198,6 +2198,22 @@
 }
 /* <- meta.at-rule.counter-style.css meta.property-list.css meta.block.css punctuation.section.block.end.css */
 
+@view-transition {
+/* <- meta.at-rule.view-transition.css keyword.control.directive.css punctuation.definition.keyword.css */
+/*^^^^^^^^^^^^^^^ meta.at-rule.view-transition.css - meta.property-list */
+/*               ^^ meta.at-rule.view-transition.css meta.property-list.css meta.block.css*/
+/*^^^^^^^^^^^^^^ keyword.control.directive.css */
+/*               ^ punctuation.section.block.begin.css */
+    navigation: auto;
+/*^^^^^^^^^^^^^^^^^^^ meta.at-rule.view-transition.css meta.property-list.css meta.block.css */
+/*  ^^^^^^^^^^ meta.property-name.css support.type.property-name.css */
+/*            ^ punctuation.separator.key-value.css */
+/*             ^^^^^ meta.property-value.css */
+/*              ^^^^ support.constant.property-value.css */
+/*                  ^ punctuation.terminator.rule.css */
+}
+/* <- meta.at-rule.view-transition.css meta.property-list.css meta.block.css punctuation.section.block.end.css */
+
 .test-counter-properties {
 
     /* Set "my-counter" to 0 */
