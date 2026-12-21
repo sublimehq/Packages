@@ -78,12 +78,15 @@ contexts:
 
   charset-body:
     - meta_prepend: true
-    - include: charset-posix-class
-    - match: '&&'
-      scope: keyword.operator.intersection.regexp
+    - include: charset-posix-classes
+    - include: charset-operators
     - include: nested-charsets
 
-  charset-posix-class:
+  charset-operators:
+    - match: '&&'
+      scope: keyword.operator.intersection.regexp
+
+  charset-posix-classes:
     - match: (\[)(:(\^?){{posix_class}}:)(\])
       scope: meta.set.regexp
       captures:
@@ -96,10 +99,10 @@ contexts:
     - match: (?=\[)
       branch_point: nested-charset
       branch:
-        - nested-charset-entry
+        - nested-charset-start
         - nested-charset-fallback
 
-  nested-charset-entry:
+  nested-charset-start:
     - meta_include_prototype: false
     - match: \[\^?(?=\]|$)
       fail: nested-charset
@@ -107,9 +110,9 @@ contexts:
       captures:
         1: punctuation.definition.set.begin.regexp
         2: keyword.operator.logical.regexp
-      set: [nested-charset-outer, nested-charset-inner]
+      set: [nested-charset-outer-body, nested-charset-inner-body]
 
-  nested-charset-outer:
+  nested-charset-outer-body:
     - match: $
       fail: nested-charset
     - match: \]
@@ -117,7 +120,7 @@ contexts:
       pop: 2
     - include: nested-charset-content
 
-  nested-charset-inner:
+  nested-charset-inner-body:
     - meta_scope: meta.set.regexp
     - match: $
       fail: nested-charset
@@ -127,32 +130,24 @@ contexts:
     - include: nested-charset-content
 
   nested-charset-content:
-    - include: charset-posix-class
-    - match: '&&'
-      scope: keyword.operator.intersection.regexp
+    - include: charset-posix-classes
+    - include: charset-operators
     - match: \[\^?(?=\]|$)
       fail: nested-charset
     - match: (\[)(\^?)
       captures:
         1: punctuation.definition.set.begin.regexp
         2: keyword.operator.logical.regexp
-      push: nested-charset-inner
+      push: nested-charset-inner-body
     - include: charset-ranges
     - include: character-classes
     - include: escaped-chars
 
   nested-charset-fallback:
-    - meta_include_prototype: false
-    - match: (?=\[-(?:{{known_char_escape}}|{{char_escape}}|[^\]\n]))
-      set: [charset-body-flat, charset-range-end, charset-range-begin]
-    - match: \[
-      set: charset-body-flat
-
-  charset-body-flat:
     - match: \]
       scope: punctuation.definition.set.end.regexp
       pop: 2
-    - include: charset-posix-class
+    - include: charset-posix-classes
     - include: charset-ranges
     - include: character-classes
     - include: escaped-chars

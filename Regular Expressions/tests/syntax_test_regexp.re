@@ -517,6 +517,20 @@ abc
 #     ^ punctuation.definition.set.end.regexp
 #      ^^^ - meta.set.regexp
 
+[[a-z]&&[^bc]
+# <- meta.set.regexp punctuation.definition.set.begin.regexp
+#^^^^^ meta.set.regexp
+#     ^^ - meta.set
+#       ^^^^^ meta.set.regexp
+#            ^ - meta.set
+#^ - punctuation
+# ^^^ constant.other.range.regexp
+#  ^ punctuation.separator.sequence.regexp
+#    ^ punctuation.definition.set.end.regexp
+#       ^ punctuation.definition.set.begin.regexp
+#        ^ keyword.operator.logical.regexp
+#           ^ punctuation.definition.set.end.regexp
+
 [[a-z]&&[^0-9]
 # <- meta.set.regexp punctuation.definition.set.begin.regexp
 #^^^^^ meta.set.regexp - meta.set meta.set
