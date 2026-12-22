@@ -1,0 +1,20 @@
+; SYNTAX TEST "Packages/Clojure/ClojureNative.sublime-syntax"
+; <- source.clojure.clojurenative
+
+; ## Clojure syntax is inherited
+
+  ;blah
+; ^ comment.line.clojure punctuation.definition.comment
+;  ^^^^ comment.line.clojure
+
+  true false nil
+; ^^^^ constant.language.clojure
+;     ^ - constant
+;      ^^^^^ constant.language.clojure
+;           ^ - constant
+;            ^^^ constant.language.clojure
+
+  (def declare-def)
+; ^^^^^^^^^^^^^^^^^ meta.parens.clojure
+;  ^^^ storage.modifier.def.clojure
+;      ^^^^^^^^^^^ entity.name.function.clojure
