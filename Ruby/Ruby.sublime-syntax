@@ -30,6 +30,7 @@ scope: source.ruby
 file_extensions:
   - rb
   - rbi
+  - rbs
   - rbx
   - rjs
   - rabl
