@@ -68,6 +68,8 @@ variables:
   attribute_token: '({{identifier}}|{{identifier}}::{{identifier}}|{{identifier}}\(.*\)|{{identifier}}::{{identifier}}\(.*\))'
   attribute_list: '({{attribute_token}}|({{attribute_token}},\s*)+{{attribute_token}})'
 
+  data_structures_var_lookahead: '\s+{{identifier}}(?:(?:\s+{{identifier}})*\s*(?:\*|\(\s*\*)|\s+(?:{{type_qualifier}})\b|\s+(?!(?:__attribute__|__declspec)\b){{identifier}}(?:(?:\s+__attribute__\s*\({{nested_parens}}*\))*\s*[=;\[,]|\s*\((?!.*\{)))'
+
 contexts:
   main:
     - include: preprocessor-global
@@ -737,18 +739,29 @@ contexts:
           pop: true
         - match: (?=^\s*#\s*(elif|elifdef|elifndef|else|endif)\b)
           pop: true
-        - match: '(?=({{before_tag}})([^(;]+$|.*\{))'
+        - match: '(?=\b({{before_tag}})\b([^(;]+$|.*\{))'
           push: data-structures
         - include: statements
 
   data-structures:
     # Detect variable type definitions using struct/enum/union followed by a tag
-    - match: '\bstruct(?=\s+{{identifier}}\s+{{identifier}}\s*[=;\[])'
+    # A tag followed by a parenthesized pointer declarator, e.g. `struct A (*fn)(int)`:
+    # consume the tag so it is not mistaken for a function call.
+    - match: '\b(?:(struct)|(enum)|(union))\s+{{identifier}}(?=\s*\(\s*\*)'
+      captures:
+        1: keyword.declaration.struct.c
+        2: keyword.declaration.enum.c
+        3: keyword.declaration.union.c
+      pop: true
+    - match: '\bstruct(?={{data_structures_var_lookahead}})'
       scope: keyword.declaration.struct.c
-    - match: '\benum(?=\s+{{identifier}}\s+{{identifier}}\s*[=;\[])'
+      pop: true
+    - match: '\benum(?={{data_structures_var_lookahead}})'
       scope: keyword.declaration.enum.c
-    - match: '\bunion(?=\s+{{identifier}}\s+{{identifier}}\s*[=;\[])'
+      pop: true
+    - match: '\bunion(?={{data_structures_var_lookahead}})'
       scope: keyword.declaration.union.c
+      pop: true
     - match: '\bstruct\b'
       scope: keyword.declaration.struct.c
       set: data-structures-struct-definition
