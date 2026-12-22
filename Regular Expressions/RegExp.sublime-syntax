@@ -12,6 +12,7 @@ file_extensions:
 
 variables:
   capture_group_name: (?:[\w-]+)
+  posix_class: (?:ascii|alnum|alpha|blank|cntrl|digit|graph|lower|print|punct|space|upper|word|xdigit)
 
 contexts:
   backtracking-control-verb:
@@ -77,11 +78,79 @@ contexts:
 
   charset-body:
     - meta_prepend: true
-    - match: ':(ascii|alnum|alpha|blank|cntrl|digit|graph|lower|print|punct|space|upper|word|xdigit):'
-      scope: constant.other.posix-class.regexp
+    - include: charset-posix-classes
+    - include: charset-operators
+    - include: nested-charsets
+
+  charset-operators:
     - match: '&&'
       scope: keyword.operator.intersection.regexp
-    - include: charsets
+
+  charset-posix-classes:
+    - match: (\[)(:(\^?){{posix_class}}:)(\])
+      scope: meta.set.regexp
+      captures:
+        1: punctuation.definition.set.begin.regexp
+        2: constant.other.posix-class.regexp
+        3: keyword.operator.logical.regexp
+        4: punctuation.definition.set.end.regexp
+
+  nested-charsets:
+    - match: (?=\[)
+      branch_point: nested-charset
+      branch:
+        - nested-charset-start
+        - nested-charset-fallback
+
+  nested-charset-start:
+    - meta_include_prototype: false
+    - match: \[\^?(?=\]|$)
+      fail: nested-charset
+    - match: (\[)(\^?)
+      captures:
+        1: punctuation.definition.set.begin.regexp
+        2: keyword.operator.logical.regexp
+      set: [nested-charset-outer-body, nested-charset-inner-body]
+
+  nested-charset-outer-body:
+    - match: $
+      fail: nested-charset
+    - match: \]
+      scope: punctuation.definition.set.end.regexp
+      pop: 2
+    - include: nested-charset-content
+
+  nested-charset-inner-body:
+    - meta_scope: meta.set.regexp
+    - match: $
+      fail: nested-charset
+    - match: \]
+      scope: punctuation.definition.set.end.regexp
+      pop: 1
+    - include: nested-charset-content
+
+  nested-charset-content:
+    - include: charset-posix-classes
+    - include: charset-operators
+    - match: \[\^?(?=\]|$)
+      fail: nested-charset
+    - match: (\[)(\^?)
+      captures:
+        1: punctuation.definition.set.begin.regexp
+        2: keyword.operator.logical.regexp
+      push: nested-charset-inner-body
+    - include: charset-ranges
+    - include: character-classes
+    - include: escaped-chars
+
+  nested-charset-fallback:
+    - match: \]
+      scope: punctuation.definition.set.end.regexp
+      pop: 2
+    - include: charset-posix-classes
+    - include: charset-ranges
+    - include: character-classes
+    - include: escaped-chars
 
   anchors:
     - meta_prepend: true
