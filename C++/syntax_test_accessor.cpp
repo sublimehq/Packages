@@ -66,3 +66,28 @@ int main()
 //   ^^ punctuation.accessor
 //      ^^ punctuation.accessor
 }
+
+int main()
+{
+    x.*ptr;
+//   ^^ keyword.operator.c++
+    p->*ptr;
+//   ^^^ keyword.operator.c++
+    padstat.*(e->second.pad_axis);
+//         ^^ keyword.operator.c++
+//           ^ punctuation.section.group.begin
+//             ^^ punctuation.accessor.arrow
+//                     ^ punctuation.accessor.dot
+//                              ^ punctuation.section.group.end - invalid
+    p->*(ptr);
+//   ^^^ keyword.operator.c++
+//          ^ punctuation.section.group.end - invalid
+    p->*((ptr));
+//   ^^^ keyword.operator.c++
+//      ^^ punctuation.section.group.begin
+//           ^^ punctuation.section.group.end - invalid
+    x.operator->*(ptr);
+//    ^^^^^^^^^^^ variable.function.member
+    f(args...);
+//        ^^^ keyword.operator.variadic - punctuation.accessor
+}
