@@ -70,20 +70,20 @@ int main()
 int main()
 {
     x.*ptr;
-//   ^^ keyword.operator.c++
+//   ^^ punctuation.accessor.pointer-to-member.c++
     p->*ptr;
-//   ^^^ keyword.operator.c++
+//   ^^^ punctuation.accessor.pointer-to-member.c++
     padstat.*(e->second.pad_axis);
-//         ^^ keyword.operator.c++
+//         ^^ punctuation.accessor.pointer-to-member.c++
 //           ^ punctuation.section.group.begin
 //             ^^ punctuation.accessor.arrow
 //                     ^ punctuation.accessor.dot
 //                              ^ punctuation.section.group.end - invalid
     p->*(ptr);
-//   ^^^ keyword.operator.c++
+//   ^^^ punctuation.accessor.pointer-to-member.c++
 //          ^ punctuation.section.group.end - invalid
     p->*((ptr));
-//   ^^^ keyword.operator.c++
+//   ^^^ punctuation.accessor.pointer-to-member.c++
 //      ^^ punctuation.section.group.begin
 //           ^^ punctuation.section.group.end - invalid
     x.operator->*(ptr);
