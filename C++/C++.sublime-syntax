@@ -433,6 +433,8 @@ contexts:
       scope: keyword.operator.comparison.c
 
   early-expressions-after-generic-type:
+    - match: '(?:\.|->)\*'
+      scope: punctuation.accessor.pointer-to-member.c++
     - include: members-arrow
     - include: operators
     - include: members-dot
