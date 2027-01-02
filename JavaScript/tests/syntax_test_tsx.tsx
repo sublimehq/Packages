@@ -163,6 +163,23 @@ if (a < b || c <= d) {}
 //        ^^ keyword.operator.logical
 //             ^^ keyword.operator.comparison
 
+// Regression test: `<` must not create a branch point named `arrow-function`.
+// Else this invalid code with nested arrow functions hangs the parser.
+// https://github.com/sublimehq/sublime_text/issues/7036
+    ((y < 2) => 1) => 1;
+//  ^ meta.function.parameters.js - meta.block
+//   ^ meta.function.js meta.block.js meta.function.parameters.js - meta.binding.name
+//    ^ meta.function.js meta.block.js meta.function.parameters.js meta.binding.name.js
+//     ^ meta.function.js meta.block.js meta.function.parameters.js - meta.binding.name
+//      ^^ meta.function.js meta.block.js meta.function.js meta.block.js meta.function.js - meta.function.parameters
+//        ^ meta.function.js meta.block.js meta.function.js meta.block.js meta.function.js meta.block.js
+//         ^^^^^^^^^^^^^ - meta.function - meta.block
+//    ^ variable.parameter.function
+//         ^ invalid.illegal.stray-bracket-end
+//               ^ invalid.illegal.stray-bracket-end
+//                    ^ constant.numeric
+//                     ^ punctuation.terminator.statement
+
     x ? (y) : <T foo={``}> => z</T>;
 //       ^ variable.other.readwrite - variable.parameter
 //          ^ keyword.operator.ternary
