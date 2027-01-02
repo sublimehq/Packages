@@ -834,6 +834,22 @@ x as const;
 //    ^ keyword.operator.type
 //      ^ punctuation.terminator.statement
 
+// Regression test: the arrow functions `x => y` and `(x) => y` use different
+// branch point names. With a shared one, this invalid code hangs the parser.
+// https://github.com/sublimehq/sublime_text/issues/7036
+    (e => { a < n }} =) => a;
+//  ^ meta.function.parameters.js - meta.binding.name
+//   ^ meta.function.parameters.js meta.binding.name.js
+//    ^^^^ meta.function.parameters.js - meta.mapping - meta.binding.name
+//        ^^ meta.function.parameters.js meta.mapping.js
+//          ^^^^^^ meta.function.parameters.js meta.mapping.js meta.function.js
+//                ^ meta.function.parameters.js meta.mapping.js
+//                 ^^^^^^^^^^ - meta.mapping - meta.function.parameters
+//   ^ variable.parameter.function
+//                 ^ invalid.illegal.stray-bracket-end
+//                       ^ keyword.operator.comparison
+//                          ^ punctuation.terminator.statement
+
 /* Types */
 
 let x: any;

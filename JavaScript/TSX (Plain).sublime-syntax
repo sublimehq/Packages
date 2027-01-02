@@ -11,22 +11,36 @@ extends:
 
 contexts:
 
-  ts-old-type-assertion:
-    # old type assertions are replaced by JSX tags
+  ts-old-type-assertion: []  # replaced by `jsx-tag`
+
+  jsx-tag:
+    # `<` starts either a tag or a generic arrow function. It must not create a
+    # branch point named `arrow-function`, as a later `fail` meant for another
+    # arrow function may rewind it, which can hang Sublime Text.
+    # see: https://github.com/sublimehq/sublime_text/issues/7036
+    - match: (?=<)
+      pop: 1
+      branch_point: tsx-tag
+      branch:
+        - tsx-branch-tag
+        - arrow-function-declaration
+
+  tsx-branch-tag:
+    - meta_include_prototype: false
     - match: <
       scope: punctuation.definition.tag.begin.js
       set:
         - jsx-meta
         - jsx-tag-begin
-
-  jsx-tag: []  # replaced by `ts-old-type-assertion`
+    - match: (?=\S)
+      fail: tsx-tag
 
   jsx-tag-begin:
     - meta_include_prototype: false
     - meta_scope: meta.tag.js
     # note: type parameter modifiers indicate generic lambda
     - match: (?=(?:in|out|const){{identifier_break}})
-      fail: arrow-function
+      fail: tsx-tag
     - match: /
       scope: punctuation.definition.tag.begin.js
       set:
@@ -59,9 +73,9 @@ contexts:
         - match: (?=[>=])
           pop: 1
         - match: (?=\S)
-          fail: arrow-function
+          fail: tsx-tag
 
     - match: (?=[/>{]|{{identifier_start}})
       pop: 1
     - match: (?=\S)
-      fail: arrow-function
+      fail: tsx-tag

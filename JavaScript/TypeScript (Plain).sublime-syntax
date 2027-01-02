@@ -675,10 +675,7 @@ contexts:
     - meta_include_prototype: false
     - include: ts-old-type-assertion
     - include: ts-parenthesized-expression
-    - match: ''
-      set:
-        - detect-arrow
-        - literal-variable
+    - include: else-pop
 
   ts-old-type-assertion:
     - match: \<

@@ -139,6 +139,22 @@ let strLength: number = (<string>someValue).length; // </string> );
 //                       ^^^^^^^^ meta.tag - meta.assertion
 //                                                     ^^^^^^^^^ meta.tag - comment
 
+// Regression test: the arrow functions `x => y` and `(x) => y` use different
+// branch point names. With a shared one, this invalid code hangs the parser.
+// https://github.com/sublimehq/sublime_text/issues/7036
+    (e => { a < n }} =) => a;
+//  ^ meta.function.parameters.js - meta.binding.name
+//   ^ meta.function.parameters.js meta.binding.name.js
+//    ^^^^ meta.function.parameters.js - meta.mapping - meta.binding.name
+//        ^^ meta.function.parameters.js meta.mapping.js
+//          ^^^^^^ meta.function.parameters.js meta.mapping.js meta.function.js
+//                ^ meta.function.parameters.js meta.mapping.js
+//                 ^^^^^^^^^^ - meta.mapping - meta.function.parameters
+//   ^ variable.parameter.function
+//                 ^ invalid.illegal.stray-bracket-end
+//                       ^ keyword.operator.comparison
+//                          ^ punctuation.terminator.statement
+
 var foo = 1 << 0;
 //          ^^ keyword.operator.bitwise
 
@@ -146,6 +162,23 @@ if (a < b || c <= d) {}
 //    ^ keyword.operator.comparison
 //        ^^ keyword.operator.logical
 //             ^^ keyword.operator.comparison
+
+// Regression test: `<` must not create a branch point named `arrow-function`.
+// Else this invalid code with nested arrow functions hangs the parser.
+// https://github.com/sublimehq/sublime_text/issues/7036
+    ((y < 2) => 1) => 1;
+//  ^ meta.function.parameters.js - meta.block
+//   ^ meta.function.js meta.block.js meta.function.parameters.js - meta.binding.name
+//    ^ meta.function.js meta.block.js meta.function.parameters.js meta.binding.name.js
+//     ^ meta.function.js meta.block.js meta.function.parameters.js - meta.binding.name
+//      ^^ meta.function.js meta.block.js meta.function.js meta.block.js meta.function.js - meta.function.parameters
+//        ^ meta.function.js meta.block.js meta.function.js meta.block.js meta.function.js meta.block.js
+//         ^^^^^^^^^^^^^ - meta.function - meta.block
+//    ^ variable.parameter.function
+//         ^ invalid.illegal.stray-bracket-end
+//               ^ invalid.illegal.stray-bracket-end
+//                    ^ constant.numeric
+//                     ^ punctuation.terminator.statement
 
     x ? (y) : <T foo={``}> => z</T>;
 //       ^ variable.other.readwrite - variable.parameter
