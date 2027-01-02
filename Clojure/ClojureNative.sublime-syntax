@@ -1,0 +1,18 @@
+%YAML 1.2
+---
+# https://www.sublimetext.com/docs/syntax.html
+
+name: ClojureNative
+scope: source.clojure.clojurenative
+version: 2
+
+extends: Packages/Clojure/Clojure.sublime-syntax
+
+file_extensions:
+  - cljn
+  - jank
+  - cljc
+
+###[ CONTEXTS ]################################################################
+
+contexts: {}
