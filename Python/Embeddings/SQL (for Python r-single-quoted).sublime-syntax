@@ -1,0 +1,30 @@
+%YAML 1.2
+---
+# http://www.sublimetext.com/docs/syntax.html
+scope: source.sql.embedded.python.single-quoted-raw-u-string
+version: 2
+hidden: true
+
+extends: Packages/SQL/SQL.sublime-syntax
+
+contexts:
+
+  prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#string-continuations
+    - include: Packages/Python/Python.sublime-syntax#single-quoted-sql-raw-u-string-content
+
+  comment-prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#string-continuations
+    - include: Packages/Python/Python.sublime-syntax#single-quoted-sql-raw-u-string-content
+
+  identifier-prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#string-continuations
+    - include: Packages/Python/Python.sublime-syntax#single-quoted-sql-raw-u-string-content
+
+  string-prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#string-continuations
+    - include: Packages/Python/Python.sublime-syntax#single-quoted-sql-raw-u-string-content

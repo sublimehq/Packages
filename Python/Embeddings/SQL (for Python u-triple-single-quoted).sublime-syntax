@@ -1,0 +1,29 @@
+%YAML 1.2
+---
+# http://www.sublimetext.com/docs/syntax.html
+scope: source.sql.embedded.python.triple-single-quoted-u-string
+version: 2
+hidden: true
+
+extends: Packages/SQL/SQL.sublime-syntax
+
+contexts:
+
+  prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#string-continuations
+    - include: Packages/Python/Python.sublime-syntax#string-placeholders
+    - include: Packages/Python/Python.sublime-syntax#triple-single-quoted-u-string-replacements
+    - include: Packages/Python/Python.sublime-syntax#escaped-unicode-chars
+
+  comment-prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#triple-single-quoted-u-string-content
+
+  identifier-prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#triple-single-quoted-u-string-content
+
+  string-prototype:
+    - meta_prepend: true
+    - include: Packages/Python/Python.sublime-syntax#triple-single-quoted-u-string-content
