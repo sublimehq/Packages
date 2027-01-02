@@ -1214,6 +1214,16 @@ contexts:
         - async-arrow-function
         - literal-variable
 
+    # Both forms of arrow functions need branch points of their own. Else a
+    # `fail` may rewind the wrong one, which can hang Sublime Text.
+    # see: https://github.com/sublimehq/sublime_text/issues/7036
+    - match: (?={{identifier_start}})
+      pop: 1
+      branch_point: identifier-arrow-function
+      branch:
+        - branch-possible-identifier-arrow-function
+        - arrow-function-declaration
+
     - match: (?={{possible_arrow_function_begin}})
       pop: 1
       branch_point: arrow-function
@@ -1249,14 +1259,23 @@ contexts:
       set:
         - detect-arrow
         - parenthesized-expression
+    - include: else-pop
+
+  branch-possible-identifier-arrow-function:
+    - meta_include_prototype: false
     - match: ''
       set:
-        - detect-arrow
+        - detect-identifier-arrow
         - literal-variable
 
   detect-arrow:
     - match: (?==>)
       fail: arrow-function
+    - include: else-pop
+
+  detect-identifier-arrow:
+    - match: (?==>)
+      fail: identifier-arrow-function
     - include: else-pop
 
   literal-string:
